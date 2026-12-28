@@ -20,7 +20,10 @@ async function HomeDeskContent() {
     getAllBorrowings(),
   ]);
 
-  const totalAssets = assetsRes.assets.length;
+  const activeAssets = assetsRes.assets.filter(
+    (asset) => asset.isActive !== false
+  );
+  const totalAssets = activeAssets.length;
   const activeBorrowings = borrowingsRes.borrowings.filter(
     (b) => !isBorrowingCompleted(b)
   );
@@ -32,7 +35,7 @@ async function HomeDeskContent() {
       }
     }
   }
-  const availableAssetsCount = assetsRes.assets.filter(
+  const availableAssetsCount = activeAssets.filter(
     (asset) => !borrowedAssetIds.has(asset.id)
   ).length;
   const returnedCount = borrowingsRes.borrowings.filter((b) =>

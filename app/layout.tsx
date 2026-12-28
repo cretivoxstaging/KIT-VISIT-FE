@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { AppFooter } from "@/components/app-footer";
+import { AppFooterGate } from "@/components/app-footer-gate";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -48,7 +49,9 @@ export default function RootLayout({
     <html lang="id" className={`${jakarta.variable}`}>
       <body className="flex min-h-dvh flex-col bg-canvas font-sans text-ink antialiased">
         <div className="flex flex-1 flex-col">{children}</div>
-        <AppFooter />
+        <AppFooterGate>
+          <AppFooter />
+        </AppFooterGate>
       </body>
     </html>
   );

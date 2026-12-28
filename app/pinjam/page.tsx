@@ -38,9 +38,13 @@ async function PinjamFormLoader() {
     }
   }
 
+  const activeAssets = assetsResult.assets.filter(
+    (asset) => asset.isActive !== false
+  );
+
   return (
     <BorrowingForm
-      assets={assetsResult.assets}
+      assets={activeAssets}
       assetsError={assetsResult.error}
       initialEmployees={employeesResult.employees}
       employeesError={employeesResult.error}

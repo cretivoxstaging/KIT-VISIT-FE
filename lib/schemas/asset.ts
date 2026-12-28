@@ -49,3 +49,23 @@ export function assetHasBattery(asset: Asset): boolean {
   const haystack = `${asset.name} ${asset.description ?? ""}`.toLowerCase();
   return !NON_BATTERY_KEYWORDS.some((kw) => haystack.includes(kw));
 }
+
+export const ASSET_OWNER_OPTIONS = [
+  "Cretivox",
+  "CreTech",
+  "Production",
+  "Creative",
+] as const;
+
+export const UpsertAssetInputSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(2, "Nama aset wajib diisi (minimal 2 karakter)."),
+  owner: z.string().trim().min(1, "Pemilik / unit wajib dipilih."),
+  description: z.string().trim().optional().default(""),
+  hasBattery: z.boolean(),
+  isActive: z.boolean(),
+});
+
+export type UpsertAssetInput = z.infer<typeof UpsertAssetInputSchema>;

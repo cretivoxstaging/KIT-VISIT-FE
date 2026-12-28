@@ -4,7 +4,9 @@ import { searchEmployeesByName } from "@/lib/api/hris";
 import {
   createBorrowing,
   getAllBorrowings,
+  getAssets,
   getBorrowingByNumber,
+  invalidateBorrowingsCache,
   submitReturnBorrowing,
 } from "@/lib/api/kit-digital";
 import {
@@ -96,10 +98,27 @@ export async function createBorrowingAction(
     };
   }
 
-  // Server-side guard against double-booking currently borrowed assets.
-  const activeCheck = await getAllBorrowings();
+  // Server-side guard against inactive (`isActive: false`) and currently borrowed assets.
+  const [assetsCheck, activeCheck] = await Promise.all([
+    getAssets({ includeInactive: true }),
+    getAllBorrowings(),
+  ]);
+  const requestedIds = new Set(parsed.data.assetItems.map((i) => i.assetId));
+
+  if (!assetsCheck.error) {
+    const inactiveAsset = assetsCheck.assets.find(
+      (a) => requestedIds.has(a.id) && a.isActive === false
+    );
+    if (inactiveAsset) {
+      return {
+        success: false,
+        error: `Barang "${inactiveAsset.name}" sedang nonaktif dan tidak dapat dipinjam.`,
+        code: "ASSET_INACTIVE",
+      };
+    }
+  }
+
   if (!activeCheck.error) {
-    const requestedIds = new Set(parsed.data.assetItems.map((i) => i.assetId));
     for (const existing of activeCheck.borrowings) {
       if (isBorrowingCompleted(existing)) continue;
       const conflict = existing.assetItems.find(
@@ -124,6 +143,7 @@ export async function createBorrowingAction(
     };
   }
 
+  invalidateBorrowingsCache();
   return {
     success: true,
     data: result.borrowing,
@@ -154,6 +174,7 @@ export async function lookupBorrowingAction(
     };
   }
 
+  invalidateBorrowingsCache();
   return {
     success: true,
     data: result.borrowing,
@@ -234,6 +255,7 @@ export async function submitReturnAction(
     };
   }
 
+  invalidateBorrowingsCache();
   return {
     success: true,
     data: result.borrowing,
