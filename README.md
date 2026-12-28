@@ -20,19 +20,30 @@ Aplikasi frontend internal **Cretivox** untuk pencatatan peminjaman (**Visit**),
   - Pengingat wajib charge baterai 100%, tanda tangan pengembalian, foto bukti pengembalian, dan modal cek kondisi akhir.
 - **Detail Surat (`/surat/[borrowingNumber]`)**
   - Menampilkan ringkasan peminjaman, tombol **Salin ID**, daftar barang lengkap dengan foto & kondisi baterai, bukti peminjaman & pengembalian (bisa diklik untuk perbesar), serta tautan unduh PDF **Surat Peminjaman** & **Surat Pengembalian**.
+- **Dashboard Admin (`/admin`)**
+  - **Overview (`/admin`)**: 4 KPI operasional real-time, grafik analitik *Total Transaksi per Bulan* & *Porsi Peminjaman per Department*, serta tabel transaksi terbaru dengan pencarian & pagination.
+  - **Manajemen Transaksi (`/admin/transaksi`, `/admin/transaksi/baru`, `/admin/transaksi/[borrowingNumber]`, `/admin/transaksi/[borrowingNumber]/return`)**: Filter departemen & status, tombol langsung ke **PDF Pinjam** & **PDF Return**, proses pengembalian langsung di dalam dashboard admin, form transaksi baru dengan penguncian aset `Dipinjam`/`Maintenance` & preview foto PAP, serta ekspor **Excel (`.xlsx`)** dengan filter rentang waktu (*Hari Ini, 3/7/14/30 Hari, Semua, Custom Kalender*) dan status transaksi.
+  - **Inventaris Aset (`/admin/aset`, `/admin/aset/baru`, `/admin/aset/[id]`)**: Kelola daftar perangkat dalam kit, toggle status `Aktif`/`Nonaktif` (terkunci otomatis bila barang sedang dipinjam), proteksi hapus barang aktif dipinjam, pratinjau kartu Visit, serta ekspor **Excel (`.xlsx`)** dengan filter ketersediaan & status.
+  - **Shell Responsif**: Sidebar desktop dapat diperkecil (*collapsible*), drawer mobile halus dengan *scroll lock*, tampilan kartu mobile (`md:hidden`), footer **CreTech** + hash commit Git otomatis, serta cache TTL 20 detik + *in-flight deduplication* untuk mencegah *rate limit* API.
 
 ## Tech Stack
 
 - **Framework**: Next.js 16 (App Router, Server Actions, Turbopack)
 - **UI & Styling**: React 19, TypeScript (strict), Tailwind CSS v4, Lucide Icons, Plus Jakarta Sans
-- **Validation**: Zod v4
+- **Validation & Export**: Zod v4, ExcelJS (`.xlsx`)
 
 ## Struktur Proyek
 
 ```text
 kit-digital/
 ├── app/
-│   ├── actions/borrowing.ts        # Server Actions (HRIS search, create borrowing, lookup, return)
+│   ├── actions/
+│   │   ├── admin.ts                # Server Actions admin (CRUD aset, toggle status, guard aset dipinjam)
+│   │   └── borrowing.ts            # Server Actions (HRIS search, create borrowing, lookup, return)
+│   ├── admin/
+│   │   ├── page.tsx                # Admin Overview (KPI, grafik bulanan & departemen, transaksi terbaru)
+│   │   ├── transaksi/              # Daftar transaksi, buat transaksi, detail, proses return & PDF redirect
+│   │   └── aset/                   # Daftar inventaris aset, tambah & edit aset
 │   ├── pinjam/page.tsx             # Halaman Form Visit
 │   ├── return/
 │   │   ├── page.tsx                # Pencarian Borrowing Number
@@ -43,13 +54,15 @@ kit-digital/
 │   ├── globals.css                 # Theme tokens (Crisp Slate & Cobalt) & animasi
 │   ├── layout.tsx                  # Root layout, font, metadata
 │   └── page.tsx                    # Beranda
-├── components/                     # Komponen UI (form, checklist, modal, signature pad, header/footer)
+├── components/
+│   ├── admin/                      # Komponen dashboard admin (shell, charts, date-range calendar, forms, tables)
+│   └── ...                         # Komponen portal user (checklist, modal, signature pad, header/footer)
 ├── lib/
-│   ├── api/                        # Client server-side untuk HRIS API & Kit Digital API
+│   ├── api/                        # Client server-side untuk HRIS API & Kit Digital API (cache + dedup)
 │   ├── config/env.ts               # Validasi & pembacaan environment variables
 │   ├── hooks/                      # useAnimatedPresence, useBodyScrollLock
 │   ├── schemas/                    # Zod schemas & helpers (borrowing, asset, employee)
-│   └── utils/                      # cn, compressImageFile
+│   └── utils/                      # cn, compressImageFile, exportStyledXlsx
 ├── docs/                           # Dokumentasi arsitektur & tech spec
 └── DESIGN.md                       # Panduan visual & sistem desain
 ```
