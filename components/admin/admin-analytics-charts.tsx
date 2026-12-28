@@ -37,16 +37,22 @@ export function AdminAnalyticsCharts({
     <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
       {/* Left: Total Transaksi Kit Digital per Bulan */}
       <section className="rounded-xl border border-border-subtle bg-surface p-5 xl:col-span-8">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex min-h-7 items-center justify-between gap-2">
           <h2 className="text-sm font-bold text-ink">
             Total Transaksi Kit Digital per Bulan ({year})
           </h2>
-          {hoveredIdx !== null && monthlyData[hoveredIdx] && (
-            <span className="rounded-md bg-accent-soft px-2.5 py-1 text-xs font-semibold tabular-nums text-accent">
-              {monthlyData[hoveredIdx].month}: {monthlyData[hoveredIdx].count}{" "}
-              transaksi
-            </span>
-          )}
+          <span
+            aria-live="polite"
+            className={`inline-flex h-7 items-center rounded-md bg-accent-soft px-2.5 text-xs font-semibold tabular-nums text-accent transition-opacity duration-150 ${
+              hoveredIdx !== null && monthlyData[hoveredIdx]
+                ? "opacity-100"
+                : "pointer-events-none opacity-0"
+            }`}
+          >
+            {hoveredIdx !== null && monthlyData[hoveredIdx]
+              ? `${monthlyData[hoveredIdx].month}: ${monthlyData[hoveredIdx].count} transaksi`
+              : "0 transaksi"}
+          </span>
         </div>
 
         <div className="mt-6 overflow-x-auto pb-1">

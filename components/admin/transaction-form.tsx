@@ -655,9 +655,10 @@ export function AdminTransactionForm({
                     </a>
                   ) : !isCompleted ? (
                     <Link
-                      href={`/return/${encodeURIComponent(
+                      href={`/admin/transaksi/${encodeURIComponent(
                         existingBorrowing.borrowingNumber
-                      )}`}
+                      )}/return`}
+                      prefetch={false}
                       className="flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-border-subtle bg-canvas px-4 py-2 text-xs font-semibold text-ink transition-colors hover:bg-surface-muted"
                     >
                       <RotateCcw className="h-4 w-4 text-ink-secondary" aria-hidden="true" />

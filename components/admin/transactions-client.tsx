@@ -509,7 +509,10 @@ export function TransactionsClient({ rows }: TransactionsClientProps) {
                     </a>
                   ) : (
                     <Link
-                      href={`/return/${encodeURIComponent(r.borrowingNumber)}`}
+                      href={`/admin/transaksi/${encodeURIComponent(
+                        r.borrowingNumber
+                      )}/return`}
+                      prefetch={false}
                       className="inline-flex min-h-9 items-center rounded-md border border-border-subtle bg-canvas px-3 py-1.5 text-[11px] font-semibold text-ink"
                     >
                       Proses Return
@@ -626,9 +629,10 @@ export function TransactionsClient({ rows }: TransactionsClientProps) {
                           </a>
                         ) : (
                           <Link
-                            href={`/return/${encodeURIComponent(
+                            href={`/admin/transaksi/${encodeURIComponent(
                               r.borrowingNumber
-                            )}`}
+                            )}/return`}
+                            prefetch={false}
                             className="inline-flex min-h-8 items-center rounded-md border border-border-subtle bg-canvas px-2.5 py-1 text-[11px] font-semibold text-ink transition-colors hover:bg-surface-muted"
                           >
                             Proses Return

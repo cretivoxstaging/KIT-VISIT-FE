@@ -30,6 +30,7 @@ import { compressImageFile } from "@/lib/utils/compress-image";
 
 interface ReturnDetailFormProps {
   borrowing: BorrowingRecord;
+  redirectOnSuccess?: string;
 }
 
 const BATTERY_REMINDER_TEXT =
@@ -42,8 +43,13 @@ const BATTERY_REMINDER_TEXT =
  * - Borrower signature & compressed return proof photo
  * - Same BatteryCheckModal before final Return submission
  */
-export function ReturnDetailForm({ borrowing }: ReturnDetailFormProps) {
+export function ReturnDetailForm({
+  borrowing,
+  redirectOnSuccess,
+}: ReturnDetailFormProps) {
   const router = useRouter();
+  const detailHref =
+    redirectOnSuccess ?? `/surat/${encodeURIComponent(borrowing.borrowingNumber)}`;
   const isAlreadyReturned = isBorrowingCompleted(borrowing);
 
   const alreadyReturnedItems = useMemo(
@@ -204,7 +210,7 @@ export function ReturnDetailForm({ borrowing }: ReturnDetailFormProps) {
     }
 
     setIsModalOpen(false);
-    router.push(`/surat/${encodeURIComponent(borrowing.borrowingNumber)}`);
+    router.push(detailHref);
     router.refresh();
   }
 
@@ -226,7 +232,7 @@ export function ReturnDetailForm({ borrowing }: ReturnDetailFormProps) {
           </div>
 
           <Link
-            href={`/surat/${encodeURIComponent(borrowing.borrowingNumber)}`}
+            href={detailHref}
             className="inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-emerald-700 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-800 sm:w-auto"
           >
             <FileText className="h-4 w-4" aria-hidden="true" />
