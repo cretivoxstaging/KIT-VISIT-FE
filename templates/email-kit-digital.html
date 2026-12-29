@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dokumen Transaksi Kit Digital</title>
+  </head>
+  <body style="margin:0;padding:0;background-color:#f4f4f5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Plus Jakarta Sans',Arial,sans-serif;color:#0a0a0a;-webkit-font-smoothing:antialiased;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f4f4f5;padding:32px 16px;">
+      <tr>
+        <td align="center">
+          <!-- Main Card -->
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px;background-color:#ffffff;border:1px solid #e4e4e7;border-radius:14px;overflow:hidden;">
+            <!-- Accent Top Bar (Cretivox Black) -->
+            <tr>
+              <td style="height:4px;background-color:#0a0a0a;font-size:0;line-height:0;">&nbsp;</td>
+            </tr>
+
+            <!-- Header: CBN (kiri) & CRETIVOX (kanan) -->
+            <tr>
+              <td style="padding:20px 28px;border-bottom:1px solid #e4e4e7;background-color:#ffffff;">
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                  <tr>
+                    <td align="left" valign="middle">
+                      <!-- URL publik dari public/cbn-logo.png -->
+                      <img
+                        src="{{cbnLogoUrl}}"
+                        alt="CBN"
+                        height="32"
+                        style="display:block;height:32px;width:auto;border:0;"
+                      />
+                    </td>
+                    <td align="right" valign="middle">
+                      <!-- URL publik dari public/cretivox-logo.png -->
+                      <img
+                        src="{{cretivoxLogoUrl}}"
+                        alt="CRETIVOX"
+                        height="20"
+                        style="display:block;height:20px;width:auto;border:0;"
+                      />
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- Content -->
+            <tr>
+              <td style="padding:28px;">
+                <p style="margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#52525b;">
+                  Kit Digital
+                </p>
+                <h1 style="margin:0 0 16px 0;font-size:20px;line-height:1.35;font-weight:700;color:#0a0a0a;">
+                  Dokumen Transaksi Kit Digital
+                </h1>
+
+                <p style="margin:0 0 20px 0;font-size:14px;line-height:1.6;color:#3f3f46;">
+                  Halo <strong style="color:#0a0a0a;">{{borrowerName}}</strong>,<br />
+                  Dokumen resmi transaksi Kit Digital Anda sudah terbit dan terlampir dalam format PDF pada email ini.
+                </p>
+
+                <!-- Ringkasan 3 Baris -->
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#fafafa;border:1px solid #e4e4e7;border-radius:10px;">
+                  <tr>
+                    <td style="padding:14px 16px;">
+                      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                        <tr>
+                          <td style="padding:6px 0;font-size:13px;color:#71717a;width:42%;">No. Transaksi</td>
+                          <td align="right" style="padding:6px 0;font-size:13px;font-weight:700;color:#0a0a0a;font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;">
+                            {{borrowingNumber}}
+                          </td>
+                        </tr>
+                        <tr>
+                          <td style="padding:6px 0;font-size:13px;color:#71717a;border-top:1px solid #e4e4e7;">No. Dokumen</td>
+                          <td align="right" style="padding:6px 0;font-size:13px;font-weight:600;color:#0a0a0a;border-top:1px solid #e4e4e7;font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;">
+                            {{documentNumber}}
+                          </td>
+                        </tr>
+                        <tr>
+                          <td style="padding:6px 0;font-size:13px;color:#71717a;border-top:1px solid #e4e4e7;">Status</td>
+                          <td align="right" style="padding:6px 0;font-size:13px;font-weight:700;color:#0a0a0a;border-top:1px solid #e4e4e7;">
+                            {{statusLabel}}
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+
+                <!-- Tombol Aksi -->
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:22px 0 18px 0;">
+                  <tr>
+                    <td align="center" style="border-radius:8px;background-color:#0a0a0a;">
+                      <a
+                        href="{{letterUrl}}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style="display:inline-block;padding:11px 22px;font-size:14px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:8px;"
+                      >
+                        Buka Halaman Surat
+                      </a>
+                    </td>
+                  </tr>
+                </table>
+
+                <p style="margin:0;font-size:12px;line-height:1.5;color:#71717a;">
+                  Detail lengkap perlengkapan, jadwal, dan tanda tangan dapat dilihat pada lampiran PDF.
+                </p>
+              </td>
+            </tr>
+
+            <!-- Footer: Powered by CRETECH -->
+            <tr>
+              <td align="center" style="padding:16px 28px;border-top:1px solid #e4e4e7;background-color:#fafafa;">
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                  <tr>
+                    <td valign="middle" style="font-size:12px;color:#71717a;padding-right:6px;">
+                      Powered by
+                    </td>
+                    <td valign="middle">
+                      <!-- URL publik dari public/cretech-logo.png -->
+                      <img
+                        src="{{cretechLogoUrl}}"
+                        alt="CRETECH"
+                        height="16"
+                        style="display:block;height:16px;width:auto;border:0;"
+                      />
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
