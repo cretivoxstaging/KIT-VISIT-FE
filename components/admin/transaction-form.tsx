@@ -97,9 +97,9 @@ export function AdminTransactionForm({
       const matched = existingBorrowing?.assetItems.find(
         (i) => i.assetId === a.id
       );
-      init[a.id] =
-        matched?.batteryCondition ??
-        (assetHasBattery(a) ? "Baik" : "Tanpa Baterai");
+      if (assetHasBattery(a)) {
+        init[a.id] = matched?.batteryCondition ?? "Baik";
+      }
     }
     return init;
   });
@@ -179,12 +179,16 @@ export function AdminTransactionForm({
         return;
       }
 
-      const itemsPayload = availableAssets.map((a) => ({
-        assetId: a.id,
-        batteryCondition: assetHasBattery(a)
-          ? batteryConditions[a.id] ?? "Baik"
-          : "Tanpa Baterai",
-      }));
+      const itemsPayload = availableAssets.map((a) =>
+        assetHasBattery(a)
+          ? {
+              assetId: a.id,
+              batteryCondition: batteryConditions[a.id] ?? "Baik",
+            }
+          : {
+              assetId: a.id,
+            }
+      );
       fd.append("assetItems", JSON.stringify(itemsPayload));
       fd.append("borrowingProofPicture", proofFile);
       fd.append("borrowerSignature", signatureFile);
@@ -264,6 +268,8 @@ export function AdminTransactionForm({
                   value={borrowerName}
                   onChangeValue={setBorrowerName}
                   onSelectEmployee={handleSelectEmployee}
+                  hideLabel
+                  compact
                 />
               )}
             </div>
@@ -550,9 +556,6 @@ export function AdminTransactionForm({
               )}
 
               <div className="rounded-xl border border-border-subtle bg-canvas p-3">
-                <p className="mb-2 text-xs font-semibold text-ink">
-                  Tanda Tangan Peminjam (TTD)
-                </p>
                 <SignaturePad onChangeFile={setSignatureFile} />
               </div>
             </div>

@@ -14,6 +14,8 @@ interface NameComboboxProps {
   initialEmployees?: Employee[];
   initialError?: string;
   error?: string;
+  hideLabel?: boolean;
+  compact?: boolean;
 }
 
 /**
@@ -28,6 +30,8 @@ export function NameCombobox({
   initialEmployees = [],
   initialError,
   error,
+  hideLabel = false,
+  compact = false,
 }: NameComboboxProps) {
   const inputId = useId();
   const listboxId = useId();
@@ -144,16 +148,21 @@ export function NameCombobox({
 
   return (
     <div ref={containerRef} className="relative">
-      <label
-        htmlFor={inputId}
-        className="block text-sm font-semibold text-ink"
-      >
-        Nama Peminjam <span className="text-danger">*</span>
-      </label>
+      {!hideLabel && (
+        <label
+          htmlFor={inputId}
+          className="block text-sm font-semibold text-ink"
+        >
+          Nama Peminjam <span className="text-danger">*</span>
+        </label>
+      )}
 
-      <div className="relative mt-2">
+      <div className={cn("relative", !hideLabel && "mt-2")}>
         <Search
-          className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-ink-secondary"
+          className={cn(
+            "pointer-events-none absolute top-1/2 -translate-y-1/2 text-ink-secondary",
+            compact ? "left-3 h-3.5 w-3.5" : "left-3.5 h-4 w-4"
+          )}
           aria-hidden="true"
         />
         <input
@@ -186,7 +195,10 @@ export function NameCombobox({
           placeholder="Cari nama karyawan..."
           autoComplete="off"
           className={cn(
-            "min-h-11 w-full rounded-lg border bg-surface py-2.5 pr-10 pl-10 text-sm text-ink placeholder:text-ink-secondary/70",
+            "w-full rounded-lg border bg-surface text-ink placeholder:text-ink-secondary/70",
+            compact
+              ? "h-10 py-2 pr-9 pl-8.5 text-xs"
+              : "min-h-11 py-2.5 pr-10 pl-10 text-sm",
             error ? "border-danger" : "border-border-strong"
           )}
         />
