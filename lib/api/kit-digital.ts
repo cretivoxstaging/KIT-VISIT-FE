@@ -1,3 +1,5 @@
+import { cookies } from "next/headers";
+import { ADMIN_TOKEN_COOKIE } from "@/lib/auth/admin-token";
 import { getKitDigitalEnv } from "@/lib/config/env";
 import { DUMMY_ASSETS } from "@/lib/dummy/store";
 import {
@@ -30,6 +32,31 @@ let borrowingsCache: { data: KitDigitalBorrowingListResult; expiresAt: number } 
 let inflightBorrowings: Promise<KitDigitalBorrowingListResult> | null = null;
 let rawAssetsCache: { data: Asset[]; expiresAt: number } | null = null;
 let inflightRawAssets: Promise<{ items?: Asset[]; error?: string }> | null = null;
+
+async function getAdminBearerToken(): Promise<string | null> {
+  try {
+    const cookieStore = await cookies();
+    const fromCookie = cookieStore.get(ADMIN_TOKEN_COOKIE)?.value?.trim();
+    if (fromCookie) return fromCookie;
+  } catch {
+    // Outside request scope
+  }
+  return process.env.KIT_DIGITAL_BEARER_TOKEN?.trim() || null;
+}
+
+async function buildKitDigitalHeaders(
+  adminApiKey: string | null
+): Promise<Record<string, string>> {
+  const headers: Record<string, string> = { Accept: "application/json" };
+  if (adminApiKey) {
+    headers["X-Admin-Api-Key"] = adminApiKey;
+  }
+  const bearerToken = await getAdminBearerToken();
+  if (bearerToken) {
+    headers["Authorization"] = `Bearer ${bearerToken}`;
+  }
+  return headers;
+}
 
 /**
  * Clears cached borrowing list after mutations so subsequent reads fetch fresh data.
@@ -90,10 +117,7 @@ export async function getAllBorrowings(): Promise<KitDigitalBorrowingListResult>
       };
     }
 
-    const headers: Record<string, string> = { Accept: "application/json" };
-    if (adminApiKey) {
-      headers["X-Admin-Api-Key"] = adminApiKey;
-    }
+    const headers = await buildKitDigitalHeaders(adminApiKey);
 
     try {
       const response = await fetch(`${baseUrl}/api/v1/borrowings`, {
@@ -185,10 +209,7 @@ export async function getAssets(options?: {
         };
       }
 
-      const headers: Record<string, string> = { Accept: "application/json" };
-      if (adminApiKey) {
-        headers["X-Admin-Api-Key"] = adminApiKey;
-      }
+      const headers = await buildKitDigitalHeaders(adminApiKey);
 
       try {
         const response = await fetch(`${baseUrl}/api/v1/assets`, {
@@ -257,10 +278,7 @@ export async function createBorrowing(
     };
   }
 
-  const headers: Record<string, string> = { Accept: "application/json" };
-  if (adminApiKey) {
-    headers["X-Admin-Api-Key"] = adminApiKey;
-  }
+  const headers = await buildKitDigitalHeaders(adminApiKey);
 
   try {
     const response = await fetch(`${baseUrl}/api/v1/borrowings`, {
@@ -318,10 +336,7 @@ export async function getBorrowingByNumber(
     };
   }
 
-  const headers: Record<string, string> = { Accept: "application/json" };
-  if (adminApiKey) {
-    headers["X-Admin-Api-Key"] = adminApiKey;
-  }
+  const headers = await buildKitDigitalHeaders(adminApiKey);
 
   try {
     const response = await fetch(
@@ -384,10 +399,7 @@ export async function getReturnByNumber(
     };
   }
 
-  const headers: Record<string, string> = { Accept: "application/json" };
-  if (adminApiKey) {
-    headers["X-Admin-Api-Key"] = adminApiKey;
-  }
+  const headers = await buildKitDigitalHeaders(adminApiKey);
 
   try {
     const response = await fetch(
@@ -448,10 +460,7 @@ export async function submitReturnBorrowing(
     };
   }
 
-  const headers: Record<string, string> = { Accept: "application/json" };
-  if (adminApiKey) {
-    headers["X-Admin-Api-Key"] = adminApiKey;
-  }
+  const headers = await buildKitDigitalHeaders(adminApiKey);
 
   try {
     const response = await fetch(
@@ -522,10 +531,7 @@ export async function createAsset(
     };
   }
 
-  const headers: Record<string, string> = { Accept: "application/json" };
-  if (adminApiKey) {
-    headers["X-Admin-Api-Key"] = adminApiKey;
-  }
+  const headers = await buildKitDigitalHeaders(adminApiKey);
 
   try {
     const response = await fetch(`${baseUrl}/api/v1/assets`, {
@@ -576,10 +582,7 @@ export async function updateAsset(
     };
   }
 
-  const headers: Record<string, string> = { Accept: "application/json" };
-  if (adminApiKey) {
-    headers["X-Admin-Api-Key"] = adminApiKey;
-  }
+  const headers = await buildKitDigitalHeaders(adminApiKey);
 
   try {
     const response = await fetch(
@@ -633,10 +636,7 @@ export async function deleteAsset(
     };
   }
 
-  const headers: Record<string, string> = { Accept: "application/json" };
-  if (adminApiKey) {
-    headers["X-Admin-Api-Key"] = adminApiKey;
-  }
+  const headers = await buildKitDigitalHeaders(adminApiKey);
 
   try {
     const response = await fetch(
